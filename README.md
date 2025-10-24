@@ -27,12 +27,15 @@ CryptoLockr is a Python-based ransomware simulator that demonstrates file encryp
 - 🛡️ Built-in safety features and confirmations
 - 📊 Dry-run mode for testing
 - 🚨 Multiple warning prompts
+- 📝 **NEW:** Realistic ransom note generation (HTML & TXT)
+- 📈 **NEW:** Detailed encryption statistics and reports
+- 🎯 **NEW:** File type prioritization (targets high-value files first)
 
 ## Installation
 
 1. Clone this repository:
 ```bash
-git clone https://github.com/yourusername/CryptoLockr.git
+git clone https://github.com/FernandoZnga/CryptoLockr.git
 cd CryptoLockr
 ```
 
