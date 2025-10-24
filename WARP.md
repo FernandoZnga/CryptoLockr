@@ -13,6 +13,11 @@ CryptoLockr is an **educational ransomware simulation tool** for cybersecurity l
 - **Encryption Statistics**: Detailed reports showing files encrypted by type, total size, operation duration
 - **File Prioritization**: Targets high-value files first (documents, databases) similar to real ransomware
 
+### New Features (Phase 2)
+- **System Reconnaissance**: Comprehensive system enumeration (OS, user, disk space, network info)
+- **Mock C2 Communication**: Simulates command-and-control communications WITHOUT any actual network traffic
+- **4-Phase Attack Lifecycle**: Reconnaissance → C2 Beacon → Target Analysis → Encryption
+
 ## Development Commands
 
 ### Setup
@@ -136,6 +141,20 @@ This script provides a complete walkthrough:
 - Priority levels: CRITICAL (documents, databases), HIGH (images, archives), MEDIUM (code, configs)
 - `sort_by_priority()`: Orders files for encryption (high-value first)
 - `print_priority_summary()`: Shows target analysis before encryption
+
+**System Reconnaissance** (`src/reconnaissance.py`)
+- `SystemRecon` class performs safe system enumeration
+- Collects: hostname, username, OS, disk space, network info, interesting directories
+- `perform_full_recon()`: Complete reconnaissance workflow
+- `generate_report()`: Human-readable reconnaissance report
+- Demonstrates what ransomware learns during initial infection
+
+**Mock C2 Communication** (`src/c2_communication.py`)
+- `MockC2` class simulates command-and-control communications
+- NO actual network traffic - all logged locally
+- Simulates: initial beacon, encryption progress reports, key upload, completion notification
+- Generates both human-readable logs and JSON for analysis
+- Shows C2 communication patterns and attack timeline
 
 ### Data Flow
 

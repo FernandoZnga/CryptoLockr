@@ -27,9 +27,16 @@ CryptoLockr is a Python-based ransomware simulator that demonstrates file encryp
 - 🛡️ Built-in safety features and confirmations
 - 📊 Dry-run mode for testing
 - 🚨 Multiple warning prompts
-- 📝 **NEW:** Realistic ransom note generation (HTML & TXT)
-- 📈 **NEW:** Detailed encryption statistics and reports
-- 🎯 **NEW:** File type prioritization (targets high-value files first)
+
+**Phase 1 Features:**
+- 📝 Realistic ransom note generation (HTML & TXT)
+- 📈 Detailed encryption statistics and reports
+- 🎯 File type prioritization (targets high-value files first)
+
+**Phase 2 Features:**
+- 🔍 System reconnaissance and enumeration
+- 📡 Mock C2 communication simulation (NO actual network traffic)
+- 📄 Complete attack lifecycle demonstration
 
 ## Installation
 

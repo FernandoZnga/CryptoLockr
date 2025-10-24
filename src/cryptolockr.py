@@ -23,7 +23,7 @@ BANNER = """
 ║                    CryptoLockr 🔒                         ║
 ║           Educational Ransomware Simulator                ║
 ║                                                           ║
-║  ⚠️  FOR EDUCATIONAL PURPOSES ONLY  ⚠️                   ║
+║    ⚠️  FOR EDUCATIONAL PURPOSES ONLY  ⚠️                   ║
 ║                                                           ║
 ║  This tool demonstrates ransomware encryption mechanics   ║
 ║  for cybersecurity learning and malware analysis.         ║
@@ -49,10 +49,10 @@ def print_banner():
 def get_user_confirmation(message: str) -> bool:
     """
     Get user confirmation before proceeding with dangerous operations.
-    
+
     Args:
         message: The confirmation message to display
-        
+
     Returns:
         True if user confirms, False otherwise
     """
@@ -64,38 +64,38 @@ def get_user_confirmation(message: str) -> bool:
 def encrypt_command(args):
     """
     Handle the encrypt command.
-    
+
     Args:
         args: Parsed command-line arguments
     """
     print_banner()
-    
+
     current_dir = os.getcwd()
     extensions_str = ", ".join(args.extensions)
-    
+
     # Show warning and get confirmation (unless in dry-run mode)
     if not args.dry_run:
         warning = WARNING_MESSAGE.format(
             current_dir,
             f"Target extensions: {extensions_str}"
         )
-        
+
         if not get_user_confirmation(warning):
             print("\n[!] Operation cancelled by user.")
             sys.exit(0)
-    
+
     # Create encryptor and perform encryption
     encryptor = FileEncryptor()
-    
+
     print(f"\n[*] Starting encryption process...")
     print(f"[*] Target extensions: {extensions_str}")
-    
+
     results = encryptor.encrypt_files(
         extensions=args.extensions,
         directory=args.directory,
         dry_run=args.dry_run
     )
-    
+
     # Print results
     print(f"\n{'='*60}")
     print(f"ENCRYPTION COMPLETE")
@@ -103,7 +103,7 @@ def encrypt_command(args):
     print(f"Total files processed: {results['total']}")
     print(f"Successfully encrypted: {results['successful']}")
     print(f"Failed: {results['failed']}")
-    
+
     # Save the key if actual encryption happened
     if not args.dry_run and results['successful'] > 0:
         key_file = args.key_file or "encryption_key.key"
@@ -116,12 +116,12 @@ def encrypt_command(args):
 def decrypt_command(args):
     """
     Handle the decrypt command.
-    
+
     Args:
         args: Parsed command-line arguments
     """
     print_banner()
-    
+
     # Load the decryptor from key file
     try:
         decryptor = FileDecryptor.from_key_file(args.key_file)
@@ -132,9 +132,9 @@ def decrypt_command(args):
     except ValueError as e:
         print(f"[!] Error: {str(e)}")
         sys.exit(1)
-    
+
     current_dir = os.getcwd()
-    
+
     # Show confirmation (unless in dry-run mode)
     if not args.dry_run:
         message = f"""
@@ -148,15 +148,15 @@ This will decrypt all .locked files in the current directory.
         if not get_user_confirmation(message):
             print("\n[!] Operation cancelled by user.")
             sys.exit(0)
-    
+
     # Perform decryption
     print(f"\n[*] Starting decryption process...")
-    
+
     results = decryptor.decrypt_files(
         directory=args.directory,
         dry_run=args.dry_run
     )
-    
+
     # Print results
     print(f"\n{'='*60}")
     print(f"DECRYPTION COMPLETE")
@@ -164,7 +164,7 @@ This will decrypt all .locked files in the current directory.
     print(f"Total files processed: {results['total']}")
     print(f"Successfully decrypted: {results['successful']}")
     print(f"Failed: {results['failed']}")
-    
+
     if results['failed'] > 0:
         print(f"\n[!] Some files failed to decrypt. This may indicate:")
         print(f"    - Incorrect encryption key")
@@ -178,9 +178,10 @@ def main():
         description='CryptoLockr - Educational Ransomware Simulator',
         epilog='For educational purposes only. Use responsibly.'
     )
-    
-    subparsers = parser.add_subparsers(dest='command', help='Available commands')
-    
+
+    subparsers = parser.add_subparsers(
+        dest='command', help='Available commands')
+
     # Encrypt command
     encrypt_parser = subparsers.add_parser(
         'encrypt',
@@ -207,7 +208,7 @@ def main():
         action='store_true',
         help='Simulate the operation without actually encrypting files'
     )
-    
+
     # Decrypt command
     decrypt_parser = subparsers.add_parser(
         'decrypt',
@@ -228,15 +229,15 @@ def main():
         action='store_true',
         help='Simulate the operation without actually decrypting files'
     )
-    
+
     # Parse arguments
     args = parser.parse_args()
-    
+
     # Show help if no command specified
     if not args.command:
         parser.print_help()
         sys.exit(0)
-    
+
     # Route to appropriate command handler
     if args.command == 'encrypt':
         encrypt_command(args)
