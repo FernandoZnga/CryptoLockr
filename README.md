@@ -311,7 +311,7 @@ All contributions must maintain the educational focus and safety-first approach.
 ### Development Setup
 
 ```bash
-git clone https://github.com/yourusername/CryptoLockr.git
+git clone https://github.com/FernandoZnga/CryptoLockr.git
 cd CryptoLockr
 python3 -m venv venv
 source venv/bin/activate
