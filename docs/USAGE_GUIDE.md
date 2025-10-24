@@ -130,16 +130,47 @@ cat test2.txt
 
 ## Understanding the Process
 
-### What Happens During Encryption?
+### What Happens During Encryption? (Complete Attack Lifecycle)
 
-1. **Key Generation**: A random Fernet encryption key is created
-2. **File Discovery**: The tool scans for files matching target extensions
+CryptoLockr now simulates a complete ransomware attack with **4 phases**:
+
+#### Phase 1: System Reconnaissance
+1. **System Enumeration**: Collects hostname, username, OS information
+2. **Disk Analysis**: Checks available disk space
+3. **Network Info**: Gathers IP addresses
+4. **Directory Discovery**: Finds interesting directories (Documents, Desktop, etc.)
+5. **Report Generation**: Creates `recon_report.txt`
+
+#### Phase 2: C2 Communication (Simulated)
+1. **Initial Beacon**: "Checks in" with fake C2 server
+2. **Victim Registration**: Sends system information
+3. **Receives Instructions**: Gets ransom amount, Bitcoin address
+4. **Progress Reporting**: Updates C2 during encryption
+5. **Key Upload**: Simulates sending encryption key to attackers
+
+*Note: All C2 communication is simulated locally - NO actual network traffic!*
+
+#### Phase 3: Target Analysis & Prioritization
+1. **File Discovery**: Scans for files matching target extensions
+2. **Categorization**: Groups files by type (documents, images, etc.)
+3. **Priority Sorting**: Orders files by value
+   - CRITICAL: Documents, databases
+   - HIGH: Images, archives, video
+   - MEDIUM: Source code, configs
+4. **Target Summary**: Displays prioritization analysis
+
+#### Phase 4: File Encryption
+1. **Key Generation**: Creates Fernet encryption key
+2. **Progress Visualization**: Shows real-time progress bar
 3. **Encryption**: Each file is:
    - Read into memory
    - Encrypted using the Fernet cipher
    - Saved with a `.locked` extension
    - Original file is deleted
-4. **Key Storage**: The encryption key is saved to a file
+4. **Ransom Notes**: Generates HTML and TXT ransom notes
+5. **Statistics**: Creates detailed encryption reports
+6. **Key Storage**: Saves encryption key locally (educational only)
+7. **C2 Completion**: Reports success to C2 (simulated)
 
 ### What Happens During Decryption?
 
@@ -172,6 +203,65 @@ By default, the tool only operates in the current directory (non-recursive).
 ### Key Preservation
 
 Encryption keys are always saved locally, allowing recovery.
+
+## Output Files
+
+After encryption, CryptoLockr generates multiple files for analysis:
+
+### Attack Artifacts
+```
+test-environment/
+├── *.locked                          # Encrypted files
+├── encryption_key.key                # Encryption key (local)
+├── README_RESTORE_FILES.html         # HTML ransom note
+├── README_RESTORE_FILES.txt          # Text ransom note
+├── encryption_report.txt             # Statistics (text)
+├── encryption_report.json            # Statistics (JSON)
+├── recon_report.txt                  # Reconnaissance report
+├── c2_communication.log              # C2 timeline (text)
+└── c2_communication.json             # C2 log (JSON)
+```
+
+### File Descriptions
+
+**Ransom Notes:**
+- `README_RESTORE_FILES.html` - Styled ransom demand with countdown, Bitcoin address, FAQ
+- `README_RESTORE_FILES.txt` - Plain text version
+
+**Statistics Reports:**
+- `encryption_report.txt` - Human-readable summary with file breakdowns
+- `encryption_report.json` - Machine-readable data for analysis tools
+
+**Attack Intelligence:**
+- `recon_report.txt` - System information collected during reconnaissance
+- `c2_communication.log` - Timeline of C2 communications
+- `c2_communication.json` - Structured C2 data for forensic analysis
+
+**Recovery:**
+- `encryption_key.key` - Encryption key (saved locally for education)
+
+### Viewing Output Files
+
+```bash
+# View ransom note in browser
+open README_RESTORE_FILES.html
+
+# Read text ransom note
+cat README_RESTORE_FILES.txt
+
+# Analyze reconnaissance
+cat recon_report.txt
+
+# Review C2 communications
+cat c2_communication.log
+
+# Check encryption statistics
+cat encryption_report.txt
+
+# Parse JSON for programmatic analysis
+jq . c2_communication.json
+jq . encryption_report.json
+```
 
 ## Best Practices
 
